@@ -1,13 +1,15 @@
-# Aventuras Bíblicas da Lavínia — versão 1.0.1
+# Aventuras Bíblicas da Lavínia — versão 1.0.2
 
 Aplicativo educativo infantil com uma experiência original de histórias bíblicas, perguntas, minijogo e recompensas.
 
-## Ajustes da versão 1.0.1
+## Ajustes da versão 1.0.2
 
-- Retorno imediato ao topo em mudanças de tela, cenas e perguntas.
-- Pausa de 3 segundos após a conclusão do minijogo para a criança visualizar todos os animais na arca.
-- Modal de confirmação próprio para reiniciar o progresso, compatível com toque, teclado e controle remoto.
-- Espaço inferior ampliado no celular para impedir sobreposição com a navegação e a barra gestual.
+- Publicação corrigida para funcionar como site estático na Vercel.
+- Remoção do servidor Node.js que causava a mensagem `Arquivo não encontrado` em produção.
+- Remoção do script `npm start`, que fazia a Vercel interpretar o projeto como aplicação Node.js.
+- Inclusão de `vercel.json` com cabeçalhos adequados para o Service Worker e o manifesto PWA.
+- Cache do PWA atualizado para `aventuras-lavinia-v1.0.2`.
+- Mantidas todas as correções e funcionalidades da versão 1.0.1.
 
 ## Conteúdo da versão
 
@@ -26,35 +28,30 @@ Aplicativo educativo infantil com uma experiência original de histórias bíbli
 
 ## Como abrir no computador
 
+### Opção recomendada no VS Code
+
 1. Abra a pasta no VS Code.
-2. Abra o terminal dentro da pasta.
-3. Execute:
+2. Instale ou utilize a extensão **Live Server**.
+3. Clique com o botão direito em `index.html`.
+4. Selecione **Open with Live Server**.
 
-```bash
-npm start
-```
+O projeto deve ser servido por `http://localhost` para que o Service Worker funcione. Abrir o arquivo diretamente com `file://` não ativa os recursos offline.
 
-4. Acesse o endereço mostrado no terminal, normalmente:
+## Publicação na Vercel
 
-```text
-http://localhost:4173
-```
+O projeto é um site estático. Use estas configurações:
 
-Não é necessário instalar dependências.
+- **Framework Preset:** `Other`
+- **Root Directory:** `./`
+- **Build Command:** vazio
+- **Output Directory:** vazio
+- **Install Command:** vazio
 
-## Teste no celular
-
-Com o celular e o computador conectados à mesma rede Wi-Fi, use no navegador do celular o endereço de rede local exibido pelo terminal, por exemplo:
-
-```text
-http://192.168.0.10:4173
-```
-
-O firewall do computador pode solicitar autorização para permitir o acesso na rede privada.
+A Vercel publica diretamente o `index.html`, as pastas `css`, `js`, `assets`, o manifesto e o Service Worker.
 
 ## Teste na Smart TV
 
-A forma mais estável é publicar o projeto no Vercel e abrir o endereço HTTPS no navegador da TV.
+A forma mais estável é publicar o projeto na Vercel e abrir o endereço HTTPS no navegador da TV.
 
 A interface para TV possui:
 
@@ -79,7 +76,7 @@ A instalação como PWA depende dos recursos disponíveis no sistema da televis�
 ## Arquitetura
 
 ```text
-aventuras-biblicas-lavinia-v1.0.1/
+aventuras-biblicas-lavinia-v1.0.2/
 ├── assets/
 │   ├── icons/
 │   ├── images/
@@ -93,7 +90,7 @@ aventuras-biblicas-lavinia-v1.0.1/
 ├── index.html
 ├── manifest.webmanifest
 ├── service-worker.js
-├── server.js
+├── vercel.json
 └── package.json
 ```
 
