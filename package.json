@@ -1,0 +1,12 @@
+{
+  "name": "aventuras-biblicas-da-lavinia",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Aplicativo educativo bíblico infantil responsivo para celular, computador e Smart TV.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

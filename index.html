@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#30245f">
+  <meta name="description" content="Aventuras Bíblicas da Lavínia — histórias, perguntas e brincadeiras bíblicas para crianças.">
+  <meta name="color-scheme" content="light">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  <title>Aventuras Bíblicas da Lavínia</title>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+
+  <div class="app-shell" id="app">
+    <header class="app-header" id="app-header">
+      <button class="brand-button focusable" type="button" data-route="home" aria-label="Voltar ao início">
+        <img src="./assets/icons/icon-192.png" alt="" width="48" height="48">
+        <span>
+          <strong>Aventuras Bíblicas</strong>
+          <small>da Lavínia</small>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <div class="star-counter" aria-label="Estrelas conquistadas">
+          <span aria-hidden="true">⭐</span>
+          <strong id="header-star-count">0</strong>
+        </div>
+        <button class="icon-button focusable" id="sound-toggle" type="button" aria-pressed="false" aria-label="Desativar narração e sons" title="Som">
+          <span aria-hidden="true" id="sound-icon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="conteudo-principal" tabindex="-1">
+      <section class="screen screen--splash is-active" id="screen-splash" data-screen="splash" aria-labelledby="splash-title">
+        <div class="splash-card">
+          <img class="lumi-hero" src="./assets/story/lumi.svg" alt="Lumi, uma estrela amarela sorridente">
+          <div>
+            <p class="eyebrow">Uma aventura feita especialmente para você</p>
+            <h1 id="splash-title">Aventuras Bíblicas da Lavínia</h1>
+            <p class="lead">Descobrindo a Palavra de Deus brincando.</p>
+            <button class="primary-button primary-button--large focusable" id="start-app" type="button">
+              <span aria-hidden="true">✨</span>
+              Começar aventura
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-home" data-screen="home" aria-labelledby="home-title" hidden>
+        <div class="welcome-panel">
+          <div>
+            <p class="eyebrow">Olá, Lavínia!</p>
+            <h1 id="home-title">Qual aventura vamos viver hoje?</h1>
+            <p>Lumi preparou uma história bíblica, perguntas e uma brincadeira para você.</p>
+          </div>
+          <img src="./assets/story/lumi.svg" alt="Lumi, a estrela-guia" width="180" height="180">
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Aventuras</p>
+            <h2>Escolha uma história</h2>
+          </div>
+          <span class="status-pill">Versão 1.0.1</span>
+        </div>
+
+        <div class="story-grid">
+          <article class="story-card story-card--available">
+            <img src="./assets/story/noah-5.svg" alt="Arca de Noé sob um arco-íris">
+            <div class="story-card__content">
+              <span class="story-badge">Disponível</span>
+              <h3>A Arca de Noé</h3>
+              <p>Aprenda sobre confiança, cuidado e obediência.</p>
+              <div class="story-card__meta" aria-label="Informações da aventura">
+                <span>📖 5 cenas</span>
+                <span>⭐ 4 estrelas</span>
+              </div>
+              <button class="primary-button focusable" id="begin-story" type="button">
+                <span aria-hidden="true">▶</span>
+                Iniciar história
+              </button>
+            </div>
+          </article>
+
+          <article class="story-card story-card--locked" aria-label="Davi e Golias, em breve">
+            <div class="locked-art" aria-hidden="true">🛡️</div>
+            <div class="story-card__content">
+              <span class="story-badge story-badge--soon">Em breve</span>
+              <h3>Davi e Golias</h3>
+              <p>Uma aventura sobre coragem e confiança em Deus.</p>
+            </div>
+          </article>
+
+          <article class="story-card story-card--locked" aria-label="O nascimento de Jesus, em breve">
+            <div class="locked-art" aria-hidden="true">🌟</div>
+            <div class="story-card__content">
+              <span class="story-badge story-badge--soon">Em breve</span>
+              <h3>O nascimento de Jesus</h3>
+              <p>Uma história sobre amor, esperança e alegria.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen screen--activity" id="screen-story" data-screen="story" aria-labelledby="story-title" hidden>
+        <div class="activity-topbar">
+          <button class="secondary-button focusable" type="button" data-route="home">
+            <span aria-hidden="true">←</span>
+            Sair da história
+          </button>
+          <div class="progress-wrap" aria-label="Progresso da história">
+            <span id="story-progress-text">Cena 1 de 5</span>
+            <div class="progress-track" aria-hidden="true"><span id="story-progress-bar"></span></div>
+          </div>
+        </div>
+
+        <article class="story-viewer">
+          <div class="story-visual">
+            <img id="story-image" src="./assets/story/noah-1.svg" alt="">
+          </div>
+          <div class="story-copy">
+            <p class="eyebrow" id="story-scene-label">Cena 1</p>
+            <h1 id="story-title">Noé confiava em Deus</h1>
+            <p class="story-narration" id="story-text"></p>
+            <div class="lumi-tip" aria-live="polite">
+              <img src="./assets/story/lumi.svg" alt="" width="72" height="72">
+              <p id="lumi-tip-text">Toque em “Ouvir” para escutar a história novamente.</p>
+            </div>
+            <div class="story-controls">
+              <button class="secondary-button focusable" id="story-previous" type="button">
+                <span aria-hidden="true">←</span>
+                Anterior
+              </button>
+              <button class="secondary-button focusable" id="story-speak" type="button">
+                <span aria-hidden="true">🔊</span>
+                Ouvir
+              </button>
+              <button class="primary-button focusable" id="story-next" type="button">
+                Próxima
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="screen screen--activity" id="screen-quiz" data-screen="quiz" aria-labelledby="quiz-title" hidden>
+        <div class="activity-topbar">
+          <button class="secondary-button focusable" type="button" data-route="home">
+            <span aria-hidden="true">←</span>
+            Sair
+          </button>
+          <div class="progress-wrap" aria-label="Progresso das perguntas">
+            <span id="quiz-progress-text">Pergunta 1 de 3</span>
+            <div class="progress-track" aria-hidden="true"><span id="quiz-progress-bar"></span></div>
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <img class="quiz-lumi" src="./assets/story/lumi.svg" alt="Lumi fazendo uma pergunta">
+          <p class="eyebrow">Vamos lembrar da história</p>
+          <h1 id="quiz-title">Quem construiu a arca?</h1>
+          <p class="instruction">Escolha uma resposta.</p>
+          <div class="answer-grid" id="quiz-options"></div>
+          <div class="feedback-box" id="quiz-feedback" role="status" aria-live="polite" hidden></div>
+          <button class="primary-button focusable" id="quiz-next" type="button" hidden>Próxima pergunta</button>
+        </div>
+      </section>
+
+      <section class="screen screen--activity" id="screen-game" data-screen="game" aria-labelledby="game-title" hidden>
+        <div class="activity-topbar">
+          <button class="secondary-button focusable" type="button" data-route="home">
+            <span aria-hidden="true">←</span>
+            Sair
+          </button>
+          <div class="progress-wrap" aria-label="Progresso do jogo">
+            <span id="game-progress-text">0 de 6 animais</span>
+            <div class="progress-track" aria-hidden="true"><span id="game-progress-bar"></span></div>
+          </div>
+        </div>
+
+        <div class="game-layout">
+          <section class="game-panel">
+            <p class="eyebrow">Minijogo</p>
+            <h1 id="game-title">Ajude os animais a entrar na arca</h1>
+            <div class="lumi-instruction" aria-live="polite">
+              <img src="./assets/story/lumi.svg" alt="" width="64" height="64">
+              <p id="game-instruction">Lavínia, encontre os dois elefantes.</p>
+            </div>
+            <div class="animal-grid" id="animal-grid" aria-label="Animais disponíveis"></div>
+            <div class="feedback-box" id="game-feedback" role="status" aria-live="polite" hidden></div>
+          </section>
+
+          <aside class="ark-panel" aria-label="Animais dentro da arca">
+            <img src="./assets/story/noah-2.svg" alt="Uma grande arca de madeira">
+            <h2>Dentro da arca</h2>
+            <div class="ark-passengers" id="ark-passengers" aria-live="polite">
+              <span class="empty-state">Os animais aparecerão aqui.</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="screen screen--reward" id="screen-reward" data-screen="reward" aria-labelledby="reward-title" hidden>
+        <div class="reward-card">
+          <div class="reward-burst" aria-hidden="true">✨</div>
+          <img src="./assets/story/noah-5.svg" alt="Arco-íris sobre a arca">
+          <p class="eyebrow">Aventura concluída</p>
+          <h1 id="reward-title">Parabéns, Lavínia!</h1>
+          <p>Você completou a história da Arca de Noé.</p>
+          <div class="medal-card">
+            <span class="medal-icon" aria-hidden="true">🏅</span>
+            <div>
+              <small>Nova recompensa</small>
+              <strong>Medalha da Obediência</strong>
+            </div>
+          </div>
+          <p class="reward-message">Noé confiou em Deus e fez o que Ele pediu. Também podemos aprender a confiar e fazer o bem.</p>
+          <div class="button-row">
+            <button class="secondary-button focusable" type="button" data-route="album">Ver meu álbum</button>
+            <button class="primary-button focusable" type="button" data-route="home">Voltar ao início</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-album" data-screen="album" aria-labelledby="album-title" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Conquistas</p>
+            <h1 id="album-title">Álbum da Lavínia</h1>
+            <p>As recompensas aparecem quando uma aventura é concluída.</p>
+          </div>
+          <div class="big-star-count"><span aria-hidden="true">⭐</span><strong id="album-star-count">0</strong><small>estrelas</small></div>
+        </div>
+
+        <div class="album-grid">
+          <article class="album-item" id="obedience-medal-card">
+            <div class="album-icon">🏅</div>
+            <span class="album-status" id="obedience-status">Bloqueada</span>
+            <h2>Medalha da Obediência</h2>
+            <p>Conclua a aventura da Arca de Noé.</p>
+          </article>
+          <article class="album-item" id="rainbow-sticker-card">
+            <div class="album-icon">🌈</div>
+            <span class="album-status" id="rainbow-status">Bloqueado</span>
+            <h2>Adesivo do Arco-íris</h2>
+            <p>Complete a história e o minijogo.</p>
+          </article>
+          <article class="album-item album-item--locked">
+            <div class="album-icon">🛡️</div>
+            <span class="album-status">Em breve</span>
+            <h2>Medalha da Coragem</h2>
+            <p>Será liberada na aventura de Davi e Golias.</p>
+          </article>
+          <article class="album-item album-item--locked">
+            <div class="album-icon">💛</div>
+            <span class="album-status">Em breve</span>
+            <h2>Medalha do Amor</h2>
+            <p>Será liberada em uma próxima aventura.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-parents" data-screen="parents" aria-labelledby="parents-title" hidden>
+        <div class="parents-layout">
+          <section class="parents-card" id="parents-gate">
+            <div class="lock-icon" aria-hidden="true">🔒</div>
+            <p class="eyebrow">Área protegida</p>
+            <h1 id="parents-title">Área dos responsáveis</h1>
+            <p>Para continuar, escolha a resposta correta.</p>
+            <h2 id="math-question">Quanto é 7 + 5?</h2>
+            <div class="math-options" id="math-options"></div>
+            <div class="feedback-box" id="math-feedback" role="status" aria-live="polite" hidden></div>
+          </section>
+
+          <section class="parents-card" id="parents-settings" hidden>
+            <p class="eyebrow">Configurações</p>
+            <h1>Área dos responsáveis</h1>
+
+            <div class="settings-list">
+              <label class="setting-row focusable" tabindex="0">
+                <span>
+                  <strong>Narração automática</strong>
+                  <small>Lê cada cena quando ela é aberta.</small>
+                </span>
+                <input type="checkbox" id="setting-speech" checked>
+              </label>
+
+              <label class="setting-row focusable" tabindex="0">
+                <span>
+                  <strong>Efeitos sonoros</strong>
+                  <small>Sons de acerto e recompensa.</small>
+                </span>
+                <input type="checkbox" id="setting-effects" checked>
+              </label>
+
+              <label class="setting-row focusable" tabindex="0">
+                <span>
+                  <strong>Reduzir animações</strong>
+                  <small>Deixa os movimentos mais discretos.</small>
+                </span>
+                <input type="checkbox" id="setting-reduced-motion">
+              </label>
+            </div>
+
+            <div class="parent-actions">
+              <button class="secondary-button focusable" id="replay-intro" type="button">Ouvir saudação</button>
+              <button class="danger-button focusable" id="reset-progress" type="button">Reiniciar progresso</button>
+            </div>
+
+            <article class="author-card">
+              <img src="./assets/images/edivandro-lima.webp" alt="Foto de Edivandro Lima" width="112" height="112">
+              <div>
+                <small>Projeto desenvolvido com carinho por</small>
+                <strong>Edivandro Lima</strong>
+                <p>Aplicativo educativo infantil, sem anúncios e sem coleta de dados.</p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer">
+      <img src="./assets/images/edivandro-lima.webp" alt="" width="42" height="42">
+      <span>Desenvolvido por <strong>Edivandro Lima</strong></span>
+    </footer>
+
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Navegação principal" hidden>
+      <button class="nav-button focusable" type="button" data-route="home" data-nav="home">
+        <span aria-hidden="true">🏠</span><span>Início</span>
+      </button>
+      <button class="nav-button focusable" type="button" data-route="album" data-nav="album">
+        <span aria-hidden="true">⭐</span><span>Álbum</span>
+      </button>
+      <button class="nav-button focusable" type="button" data-route="parents" data-nav="parents">
+        <span aria-hidden="true">🔒</span><span>Responsáveis</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="reset-modal" hidden>
+    <section class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" aria-describedby="reset-modal-description">
+      <div class="confirm-dialog__icon" aria-hidden="true">↻</div>
+      <p class="eyebrow">Área dos responsáveis</p>
+      <h2 id="reset-modal-title">Reiniciar o progresso?</h2>
+      <p id="reset-modal-description">As estrelas, a medalha e o adesivo conquistados serão apagados. As configurações de som e animação serão mantidas.</p>
+      <div class="confirm-dialog__actions">
+        <button class="secondary-button focusable" id="cancel-reset" type="button">Cancelar</button>
+        <button class="danger-button focusable" id="confirm-reset" type="button">Sim, reiniciar</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

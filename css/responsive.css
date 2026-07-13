@@ -1,0 +1,117 @@
+@media (max-width: 980px) {
+  .story-grid { grid-template-columns: 1fr 1fr; }
+  .story-card--available { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+  .story-card--available > img { height: 100%; aspect-ratio: auto; object-fit: cover; }
+  .story-viewer, .game-layout { grid-template-columns: 1fr; }
+  .story-visual { min-height: 360px; }
+  .album-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+  :root { --header-height: 72px; --safe-x: 14px; }
+  .app-header { padding-block: 10px; }
+  .brand-button span { display: none; }
+  .brand-button img { width: 44px; height: 44px; }
+  main {
+    padding-top: 18px;
+    padding-bottom: calc(var(--nav-height) + 110px + env(safe-area-inset-bottom));
+  }
+  .screen {
+    min-height: auto;
+    padding-bottom: 24px;
+  }
+  .splash-card { grid-template-columns: 1fr; text-align: center; padding: 22px; }
+  .lumi-hero { width: min(72vw, 300px); }
+  .welcome-panel, .page-heading { align-items: flex-start; }
+  .welcome-panel img { width: 94px; }
+  .story-grid { grid-template-columns: 1fr; }
+  .story-card--available { grid-column: auto; display: flex; }
+  .story-card--available > img { aspect-ratio: 16 / 10; }
+  .activity-topbar { grid-template-columns: 1fr; }
+  .activity-topbar .secondary-button { width: fit-content; }
+  .story-visual { min-height: 250px; padding: 8px; border-radius: 22px; }
+  .story-copy { border-radius: 22px; }
+  .story-controls { grid-template-columns: 1fr 1fr; }
+  .story-controls .primary-button { grid-column: 1 / -1; grid-row: 1; }
+  .answer-grid, .animal-grid { grid-template-columns: 1fr 1fr; }
+  .answer-button { min-height: 130px; }
+  .animal-button { min-height: 125px; }
+  .page-heading { flex-direction: column; }
+  .big-star-count { width: 100%; grid-template-columns: auto auto auto; justify-content: center; gap: 8px; }
+  .album-grid { grid-template-columns: 1fr; }
+  .math-options { grid-template-columns: repeat(3, 1fr); }
+  .author-card { align-items: flex-start; }
+  .author-card img { width: 82px; height: 82px; }
+  .site-footer {
+    margin-bottom: calc(var(--nav-height) + 40px + env(safe-area-inset-bottom));
+    font-size: .78rem;
+  }
+}
+
+@media (max-width: 420px) {
+  h1 { font-size: 2rem; }
+  .header-actions { gap: 6px; }
+  .star-counter { padding-inline: 10px; }
+  .icon-button { width: 44px; height: 44px; }
+  .welcome-panel { padding: 20px; }
+  .welcome-panel img { display: none; }
+  .answer-grid, .animal-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .answer-button, .animal-button { padding: 12px; }
+  .answer-button .answer-emoji, .animal-button { font-size: 2.8rem; }
+  .setting-row { align-items: flex-start; }
+  .author-card { flex-direction: column; }
+  .confirm-dialog__actions { grid-template-columns: 1fr; }
+}
+
+/* Modo Smart TV / telas vistas à distância (10-foot UI) */
+@media (min-width: 1280px) and (min-height: 700px) {
+  :root {
+    --content-width: 1600px;
+    --header-height: 108px;
+    --nav-height: 96px;
+    --safe-x: clamp(48px, 5vw, 96px);
+    --focus-ring: 6px solid #ffb000;
+  }
+  body { font-size: 20px; }
+  .app-header { min-height: var(--header-height); padding-block: 18px; }
+  .brand-button img { width: 64px; height: 64px; border-radius: 18px; }
+  .brand-button strong { font-size: 1.18rem; }
+  .brand-button small { font-size: 1rem; }
+  .icon-button { width: 64px; height: 64px; font-size: 1.55rem; }
+  .star-counter { min-height: 62px; padding-inline: 20px; font-size: 1.2rem; }
+  main { padding-top: 42px; padding-bottom: calc(var(--nav-height) + 88px); }
+  .screen { min-height: calc(100vh - var(--header-height) - 210px); }
+  .primary-button, .secondary-button, .danger-button { min-height: 72px; padding: 18px 28px; border-radius: 20px; font-size: 1.08rem; }
+  .primary-button--large { min-height: 86px; padding-inline: 42px; font-size: 1.3rem; }
+  .splash-card { min-height: 620px; }
+  .story-card__content { padding: 30px; }
+  .story-card__meta { font-size: 1rem; }
+  .locked-art { min-height: 280px; font-size: 7rem; }
+  .activity-topbar { margin-bottom: 30px; }
+  .progress-wrap { font-size: 1.05rem; }
+  .progress-track { height: 16px; }
+  .story-visual { min-height: 650px; }
+  .story-narration { font-size: 1.45rem; }
+  .lumi-tip, .lumi-instruction { padding: 20px; }
+  .answer-button { min-height: 230px; font-size: 1.2rem; }
+  .answer-button .answer-emoji { font-size: 5rem; }
+  .animal-button { min-height: 210px; font-size: 5rem; }
+  .animal-button small { font-size: 1.15rem; }
+  .ark-passengers { min-height: 130px; font-size: 3.2rem; }
+  .album-item { padding: 32px; }
+  .album-icon { font-size: 5.5rem; }
+  .setting-row { min-height: 112px; padding: 24px; }
+  .bottom-nav { width: min(800px, calc(100% - 80px)); padding: 10px; border-radius: 30px; }
+  .nav-button { min-height: 78px; border-radius: 22px; font-size: 1rem; }
+  .nav-button span:first-child { font-size: 1.8rem; }
+  .site-footer { font-size: .95rem; }
+  .site-footer img { width: 54px; height: 54px; }
+  .confirm-dialog { width: min(100%, 760px); padding: 54px; border-radius: 38px; }
+  .confirm-dialog__icon { width: 104px; height: 104px; font-size: 3.4rem; }
+  .confirm-dialog__actions { gap: 18px; }
+}
+
+@media (min-width: 1700px) {
+  .story-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+  .story-viewer { grid-template-columns: 1.35fr .65fr; }
+}
